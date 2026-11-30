@@ -65,7 +65,7 @@ public class SbomServiceTest {
                 new InvocationHandler() {
                     public Object invoke(Object proxy, Method method, Object[] args) {
                         String name = method.getName();
-                        if ("getReleaseVersion".equals(name)) return "3.0.0-beta";
+                        if ("getReleaseVersion".equals(name)) return "3.0.0";
                         if ("getJtracHome".equals(name)) return homePath;
                         if ("loadAllConfig".equals(name)) return cfg;
                         if ("getDataSource".equals(name)) return null;
@@ -85,7 +85,7 @@ public class SbomServiceTest {
         // 1. First load scans runtime and writes sbom-cache.json
         SbomSnapshot first = SbomService.getSnapshot(stub, null, null, false);
         Assert.assertNotNull(first);
-        Assert.assertEquals("3.0.0-beta", first.environment.appVersion);
+        Assert.assertEquals("3.0.0", first.environment.appVersion);
         Assert.assertTrue(first.environment.javaVersion.length() > 0);
         Assert.assertFalse("Subsystems list must not be empty", first.subsystems.isEmpty());
         Assert.assertFalse("Frontend libraries list must not be empty", first.frontendLibraries.isEmpty());
@@ -174,7 +174,7 @@ public class SbomServiceTest {
         String csv = SbomService.exportCsv(snap);
         Assert.assertTrue("CSV must start with UTF-8 BOM for Excel compatibility", csv.startsWith("\uFEFF"));
         Assert.assertTrue(csv.contains("Category,Group,Name,Version,Status,PURL\n"));
-        Assert.assertTrue(csv.contains("Environment,application,JTrac NG,3.0.0-beta,ACTIVE"));
+        Assert.assertTrue(csv.contains("Environment,application,JTrac NG,3.0.0,ACTIVE"));
         Assert.assertTrue(csv.contains("Backend,"));
     }
 

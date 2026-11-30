@@ -53,7 +53,7 @@ JTRAC_HOME="${JTRAC_HOME:-$DIR/data}"
 mkdir -p "$JTRAC_HOME"
 
 echo "========================================================"
-echo "  JTrac NG (v3.0.0-beta) Portable Server"
+echo "  JTrac NG (v3.0.0) Portable Server"
 echo "========================================================"
 echo "  Web URL:       http://localhost:$PORT/"
 echo "  Data Path:     $JTRAC_HOME"

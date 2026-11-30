@@ -12,5 +12,5 @@ echo "      * One-click alias:           git config --global alias.sync '!git fe
 echo "======================================================================"
 echo ""
 echo "==> Building JTrac NG Docker image from context: .."
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
-echo "==> Build complete! Images: jtrac-ng:latest, jtrac-ng:3.0.0-beta"
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
+echo "==> Build complete! Images: jtrac-ng:latest, jtrac-ng:3.0.0"

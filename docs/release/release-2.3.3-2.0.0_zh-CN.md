@@ -73,7 +73,7 @@
 
 ## 📜 历史版本 (Release History)
 
-- **下一版本 (预览)**：[JTrac NG 发布说明 - 3.0.0-beta](release-3.0.0-beta_zh-CN.md)
+- **下一版本 (预览)**：[JTrac NG 发布说明 - 3.0.0](release-3.0.0_zh-CN.md)
 - **前一版本**：[JTrac NG 发布说明 - 2.3.3-1.0.0](release-2.3.3-1.0.0_zh-CN.md)
 
 ---

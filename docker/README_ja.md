@@ -1,4 +1,4 @@
-﻿# JTrac NG Docker パッケージングとデプロイ (Jetty 12.1 + Eclipse Temurin 21+)
+# JTrac NG Docker パッケージングとデプロイ (Jetty 12.1 + Eclipse Temurin 21+)
 
 [English](README.md) | [繁體中文](README_zh-TW.md) | [簡體中文](README_zh-CN.md) | [日本語](README_ja.md) | [Tiếng Việt](README_vi.md) | [Deutsch](README_de.md) | [Español](README_es.md) | [Français](README_fr.md)
 
@@ -23,7 +23,7 @@
 
 ```bash
 cd docker
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng jtrac-ng:latest
 ```
 
@@ -65,7 +65,7 @@ docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtr
 Docker ビルドマシンやテスト環境で `git pull` が失敗する場合の解決策：
 
 1. **Tag 上書き拒否エラー (`would clobber existing tag`)**：
-   リモート側でバージョン Tag（例: `3.0.0-beta`）が強制更新された場合、Git の保護機能により更新が拒否されます。`-f` を付けて強制更新します：
+   リモート側でバージョン Tag（例: `3.0.0`）が強制更新された場合、Git の保護機能により更新が拒否されます。`-f` を付けて強制更新します：
    ```bash
    git pull --tags -f
    ```

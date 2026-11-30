@@ -1,8 +1,8 @@
-﻿# JTrac NG Build & Compilation Guide (English)
+# JTrac NG Build & Compilation Guide (English)
 
 [English](BUILD_en.md) | [繁體中文](BUILD_zh-TW.md) | [简体中文](BUILD_zh-CN.md) | [日本語](BUILD_ja.md) | [Tiếng Việt](BUILD_vi.md) | [Deutsch](BUILD_de.md) | [Español](BUILD_es.md) | [Français](BUILD_fr.md)
 
-This guide provides comprehensive instructions on compiling and packaging the JTrac NG 3.0.0-beta project with Apache Maven, covering the Maven lifecycle, dependency caching, WAR and standalone Portable distribution packaging structures, web container deployment verification, and build troubleshooting.
+This guide provides comprehensive instructions on compiling and packaging the JTrac NG 3.0.0 project with Apache Maven, covering the Maven lifecycle, dependency caching, WAR and standalone Portable distribution packaging structures, web container deployment verification, and build troubleshooting.
 
 ---
 
@@ -53,10 +53,10 @@ Run the following commands from the project root directory (where `pom.xml` resi
 | `mvn test` | Run Tests | Executes 198 JUnit 5 unit tests (using embedded in-memory HSQLDB) | Console test reports |
 | `mvn package` | Production WAR Packaging | Runs test suite and packages standard Java Web application | `target/jtrac.war` |
 | `mvn package -DskipTests` | Fast WAR Packaging | Skips unit tests and quickly builds WAR | `target/jtrac.war` |
-| `mvn package -Pportable` | Full Portable Packaging | Runs tests and packages standalone distribution with Jetty 12.1 EE10 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `mvn package -Pportable -DskipTests` | Fast Portable Packaging | Skips tests and quickly builds standalone portable ZIP | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `package-portable.bat` | Windows Script Packaging | Double-click from root; automatically skips tests for fast build | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `./package-portable.sh` | Linux/macOS Script Packaging | Bash script for fast portable packaging | `target/jtrac-ng-3.0.0-beta-portable.zip` |
+| `mvn package -Pportable` | Full Portable Packaging | Runs tests and packages standalone distribution with Jetty 12.1 EE10 | `target/jtrac-ng-3.0.0-portable.zip` |
+| `mvn package -Pportable -DskipTests` | Fast Portable Packaging | Skips tests and quickly builds standalone portable ZIP | `target/jtrac-ng-3.0.0-portable.zip` |
+| `package-portable.bat` | Windows Script Packaging | Double-click from root; automatically skips tests for fast build | `target/jtrac-ng-3.0.0-portable.zip` |
+| `./package-portable.sh` | Linux/macOS Script Packaging | Bash script for fast portable packaging | `target/jtrac-ng-3.0.0-portable.zip` |
 | `mvn clean` | Clean Artifacts | Removes all build caches and temporary files in `target/` | - |
 | `mvn clean package -f tools/jtrac-exporter/pom.xml -DskipTests` | Package CLI Tool | Compiles and shades the standalone CLI issue exporter (Fat JAR) | `tools/jtrac-exporter.jar` |
 
@@ -107,13 +107,13 @@ jtrac.war
 
 ## 5. Web Container Compatibility & Deployment Matrix
 
-JTrac NG 3.0.0-beta conforms to the **Jakarta EE 10 / Servlet 6.0** specification (`jakarta.servlet.*`). The built WAR can be deployed directly onto modern containers:
+JTrac NG 3.0.0 conforms to the **Jakarta EE 10 / Servlet 6.0** specification (`jakarta.servlet.*`). The built WAR can be deployed directly onto modern containers:
 
 | Container | Supported Versions | Deployment Method |
 |---|---|---|
-| **Jetty 12.x** | 12.1.x+ (Recommended) | **Native Support**: Enable `ee10` module:<br/>`java -jar start.jar --add-modules=server,http,ee10-deploy,ee10-webapp`<br/>Or run the pre-packaged portable bundle (`jtrac-ng-3.0.0-beta-portable.zip`). |
+| **Jetty 12.x** | 12.1.x+ (Recommended) | **Native Support**: Enable `ee10` module:<br/>`java -jar start.jar --add-modules=server,http,ee10-deploy,ee10-webapp`<br/>Or run the pre-packaged portable bundle (`jtrac-ng-3.0.0-portable.zip`). |
 | **Tomcat 10.x / 11.x** | 10.1.x / 11.0.x | **Native Support**: Built for Jakarta EE 10. Simply copy `target/jtrac.war` to `webapps/ROOT.war` and start. |
-| **Docker Container** | 3.0.0-beta | **Official Image**: Based on `jetty:12-jdk21-eclipse-temurin` for one-click containerization. |
+| **Docker Container** | 3.0.0 | **Official Image**: Based on `jetty:12-jdk21-eclipse-temurin` for one-click containerization. |
 
 ---
 
@@ -122,7 +122,7 @@ JTrac NG 3.0.0-beta conforms to the **Jakarta EE 10 / Servlet 6.0** specificatio
 ### 6.1 Build Success Checklist
 After build execution, verify that the following files exist:
 - [ ] `target/jtrac.war` (file size approximately 50~56 MB, contains full Jakarta EE 10 libraries)
-- [ ] `target/jtrac-ng-3.0.0-beta-portable.zip` (approximately 98 MB, if portable build was triggered)
+- [ ] `target/jtrac-ng-3.0.0-portable.zip` (approximately 98 MB, if portable build was triggered)
 - [ ] `tools/jtrac-exporter.jar` (if the CLI tool was built)
 
 ### 6.2 Common Troubleshooting Scenarios

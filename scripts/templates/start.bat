@@ -65,7 +65,7 @@ if not defined JTRAC_HOME set "JTRAC_HOME=%BASE_DIR%data"
 if not exist "%JTRAC_HOME%" mkdir "%JTRAC_HOME%"
 
 echo ========================================================
-echo   JTrac NG (v3.0.0-beta) Portable Server
+echo   JTrac NG (v3.0.0) Portable Server
 echo ========================================================
 echo   Web URL:       http://localhost:%PORT%/
 echo   Data Path:     %JTRAC_HOME%

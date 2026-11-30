@@ -1,8 +1,8 @@
-﻿# JTrac NG ビルド＆コンパイルガイド (日本語)
+# JTrac NG ビルド＆コンパイルガイド (日本語)
 
 [English](BUILD_en.md) | [繁體中文](BUILD_zh-TW.md) | [简体中文](BUILD_zh-CN.md) | [日本語](BUILD_ja.md) | [Tiếng Việt](BUILD_vi.md) | [Deutsch](BUILD_de.md) | [Español](BUILD_es.md) | [Français](BUILD_fr.md)
 
-本ガイドでは、Apache Maven を使用して JTrac NG 3.0.0-beta プロジェクトをコンパイルおよびパッケージングする包括的な手順を説明します。Maven ライフサイクル、依存関係キャッシュ管理、WAR およびスタンドアロン・ポータブル配布パッケージの内部構造、Web コンテナの互換性マトリクス、トラブルシューティングを網羅しています。
+本ガイドでは、Apache Maven を使用して JTrac NG 3.0.0 プロジェクトをコンパイルおよびパッケージングする包括的な手順を説明します。Maven ライフサイクル、依存関係キャッシュ管理、WAR およびスタンドアロン・ポータブル配布パッケージの内部構造、Web コンテナの互換性マトリクス、トラブルシューティングを網羅しています。
 
 ---
 
@@ -53,10 +53,10 @@ mvn -version
 | `mvn test` | テスト実行 | 198 件の JUnit 5 単体テストを実行（内蔵インメモリ HSQLDB 連携） | コンソールレポート |
 | `mvn package` | 正式 WAR パッケージング | テストを実行し標準 Web アプリケーションアーカイブを生成 | `target/jtrac.war` |
 | `mvn package -DskipTests` | 高速 WAR パッケージング | テストをスキップして高速に WAR を生成 | `target/jtrac.war` |
-| `mvn package -Pportable` | ポータブル版フルビルド | テストを実行し Jetty 12.1 EE10 内蔵のポータブル ZIP を生成 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `mvn package -Pportable -DskipTests` | ポータブル版高速ビルド | テストをスキップして高速にポータブル ZIP を生成 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `package-portable.bat` | Windows スクリプト実行 | ルートでダブルクリック実行。自動でテストをスキップして高速生成 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `./package-portable.sh` | Linux/macOS スクリプト実行 | ターミナルで Bash スクリプトを実行しポータブル版を高速生成 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
+| `mvn package -Pportable` | ポータブル版フルビルド | テストを実行し Jetty 12.1 EE10 内蔵のポータブル ZIP を生成 | `target/jtrac-ng-3.0.0-portable.zip` |
+| `mvn package -Pportable -DskipTests` | ポータブル版高速ビルド | テストをスキップして高速にポータブル ZIP を生成 | `target/jtrac-ng-3.0.0-portable.zip` |
+| `package-portable.bat` | Windows スクリプト実行 | ルートでダブルクリック実行。自動でテストをスキップして高速生成 | `target/jtrac-ng-3.0.0-portable.zip` |
+| `./package-portable.sh` | Linux/macOS スクリプト実行 | ターミナルで Bash スクリプトを実行しポータブル版を高速生成 | `target/jtrac-ng-3.0.0-portable.zip` |
 | `mvn clean` | クリーン | `target/` ディレクトリ配下のビルドキャッシュと中間ファイルを削除 | - |
 | `mvn clean package -f tools/jtrac-exporter/pom.xml -DskipTests` | CLI ツールビルド | 独立した課題エクスポートツール（Fat JAR）をビルド | `tools/jtrac-exporter.jar` |
 
@@ -107,13 +107,13 @@ jtrac.war
 
 ## 5. Web コンテナ互換性＆デプロイマトリクス
 
-JTrac NG 3.0.0-beta は **Jakarta EE 10 / Servlet 6.0** 仕様（`jakarta.servlet.*`）に準拠しており、モダンな Web コンテナへ直接デプロイ可能です：
+JTrac NG 3.0.0 は **Jakarta EE 10 / Servlet 6.0** 仕様（`jakarta.servlet.*`）に準拠しており、モダンな Web コンテナへ直接デプロイ可能です：
 
 | Web コンテナ | サポートバージョン | デプロイ方式 |
 |---|---|---|
-| **Jetty 12.x** | 12.1.x+（推奨首位） | **ネイティブ対応**：`ee10` モジュールを有効化：<br/>`java -jar start.jar --add-modules=server,http,ee10-deploy,ee10-webapp`<br/>または同梱のポータブル版（`jtrac-ng-3.0.0-beta-portable.zip`）で即座に実行可能。 |
+| **Jetty 12.x** | 12.1.x+（推奨首位） | **ネイティブ対応**：`ee10` モジュールを有効化：<br/>`java -jar start.jar --add-modules=server,http,ee10-deploy,ee10-webapp`<br/>または同梱のポータブル版（`jtrac-ng-3.0.0-portable.zip`）で即座に実行可能。 |
 | **Tomcat 10.x / 11.x** | 10.1.x / 11.0.x | **ネイティブ対応**：Jakarta EE 10 ネイティブ。`target/jtrac.war` を `webapps/ROOT.war` にコピーして起動するだけです。 |
-| **Docker コンテナ** | 3.0.0-beta | **公式推奨**：`jetty:12-jdk21-eclipse-temurin` ベースのコンテナイメージでワンクリック運用。 |
+| **Docker コンテナ** | 3.0.0 | **公式推奨**：`jetty:12-jdk21-eclipse-temurin` ベースのコンテナイメージでワンクリック運用。 |
 
 ---
 
@@ -122,7 +122,7 @@ JTrac NG 3.0.0-beta は **Jakarta EE 10 / Servlet 6.0** 仕様（`jakarta.servle
 ### 6.1 ビルド成功チェックリスト
 ビルド完了後、以下のファイルが正しく生成されていることを確認してください：
 - [ ] `target/jtrac.war`（サイズ約 50〜56 MB、完全な Jakarta EE 10 ライブラリを内包）
-- [ ] `target/jtrac-ng-3.0.0-beta-portable.zip`（サイズ約 98 MB、ポータブルビルド実行時）
+- [ ] `target/jtrac-ng-3.0.0-portable.zip`（サイズ約 98 MB、ポータブルビルド実行時）
 - [ ] `tools/jtrac-exporter.jar`（CLI ツールビルド時）
 
 ### 6.2 よくあるビルド問題と解決策

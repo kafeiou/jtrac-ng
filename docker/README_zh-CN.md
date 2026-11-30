@@ -1,4 +1,4 @@
-﻿# JTrac NG Docker 容器化构建与部署 (Jetty 12.1 + Eclipse Temurin 21+)
+# JTrac NG Docker 容器化构建与部署 (Jetty 12.1 + Eclipse Temurin 21+)
 
 [English](README.md) | [繁體中文](README_zh-TW.md) | [簡體中文](README_zh-CN.md) | [日本語](README_ja.md) | [Tiếng Việt](README_vi.md) | [Deutsch](README_de.md) | [Español](README_es.md) | [Français](README_fr.md)
 
@@ -23,7 +23,7 @@
 
 ```bash
 cd docker
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng jtrac-ng:latest
 ```
 
@@ -69,7 +69,7 @@ docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtr
 若您在专用的 Docker 编译机器或测试服务器上执行 `git pull` 遇到失败，常见原因与排除命令如下：
 
 1. **Tag 遭到远端覆盖导致报错 (`would clobber existing tag`)**：
-   当版本 Tag（如 `3.0.0-beta`）在远端重新指定到新 Commit 时，Git 基于保护机制会拒绝自动覆盖本地旧 Tag。请加上 `-f` 强制拉取：
+   当版本 Tag（如 `3.0.0`）在远端重新指定到新 Commit 时，Git 基于保护机制会拒绝自动覆盖本地旧 Tag。请加上 `-f` 强制拉取：
    ```bash
    git pull --tags -f
    ```

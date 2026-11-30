@@ -1,8 +1,8 @@
-﻿# JTrac NG 編譯與建置指南 (繁體中文)
+# JTrac NG 編譯與建置指南 (繁體中文)
 
 [English](BUILD_en.md) | [繁體中文](BUILD_zh-TW.md) | [简体中文](BUILD_zh-CN.md) | [日本語](BUILD_ja.md) | [Tiếng Việt](BUILD_vi.md) | [Deutsch](BUILD_de.md) | [Español](BUILD_es.md) | [Français](BUILD_fr.md)
 
-本指南詳細說明如何使用 Apache Maven 編譯與打包 JTrac NG 3.0.0-beta 專案，深入解析 Maven 生命週期、依賴快取管理、WAR 與綠色免安裝可攜版 (Portable) 封裝結構、Web 容器相容性矩陣，以及常見編譯問題之排除指引。
+本指南詳細說明如何使用 Apache Maven 編譯與打包 JTrac NG 3.0.0 專案，深入解析 Maven 生命週期、依賴快取管理、WAR 與綠色免安裝可攜版 (Portable) 封裝結構、Web 容器相容性矩陣，以及常見編譯問題之排除指引。
 
 ---
 
@@ -53,10 +53,10 @@ mvn -version
 | `mvn test` | 執行測試 | 執行 198 項 JUnit 5 單元測試（整合內建記憶體模式 HSQLDB） | 控制台測試報表 |
 | `mvn package` | 正式 WAR 打包 | 完整執行測試並封裝為標準 Web 應用檔案 | `target/jtrac.war` |
 | `mvn package -DskipTests` | 快速 WAR 打包 | 略過單元測試快速打包生成 WAR | `target/jtrac.war` |
-| `mvn package -Pportable` | 可攜版完整打包 | 執行測試並組裝內建 Jetty 12.1 EE10 之綠色免安裝 ZIP | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `mvn package -Pportable -DskipTests` | 可攜版快速打包 | 略過測試極速組裝綠色免安裝 ZIP | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `package-portable.bat` | Windows 腳本打包 | 根目錄雙擊執行，自動略過測試極速產出可攜版 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
-| `./package-portable.sh` | Linux/macOS 腳本打包 | 終端機執行 Bash 腳本極速產出可攜版 | `target/jtrac-ng-3.0.0-beta-portable.zip` |
+| `mvn package -Pportable` | 可攜版完整打包 | 執行測試並組裝內建 Jetty 12.1 EE10 之綠色免安裝 ZIP | `target/jtrac-ng-3.0.0-portable.zip` |
+| `mvn package -Pportable -DskipTests` | 可攜版快速打包 | 略過測試極速組裝綠色免安裝 ZIP | `target/jtrac-ng-3.0.0-portable.zip` |
+| `package-portable.bat` | Windows 腳本打包 | 根目錄雙擊執行，自動略過測試極速產出可攜版 | `target/jtrac-ng-3.0.0-portable.zip` |
+| `./package-portable.sh` | Linux/macOS 腳本打包 | 終端機執行 Bash 腳本極速產出可攜版 | `target/jtrac-ng-3.0.0-portable.zip` |
 | `mvn clean` | 清理產物 | 清除 `target/` 目錄下所有先前建置之快取與編譯暫存檔 | - |
 | `mvn clean package -f tools/jtrac-exporter/pom.xml -DskipTests` | 打包獨立工具 | 編譯並組裝獨立命令列匯出工具（Fat JAR） | `tools/jtrac-exporter.jar` |
 
@@ -107,13 +107,13 @@ jtrac.war
 
 ## 5. Web 容器相容性與部署矩陣 (Web Container Matrix)
 
-JTrac NG 3.0.0-beta 核心採用 **Jakarta EE 10 / Servlet 6.0** 規範（`jakarta.servlet.*`），編譯完成後之 WAR 檔可直接部署至主流現代 Web 容器：
+JTrac NG 3.0.0 核心採用 **Jakarta EE 10 / Servlet 6.0** 規範（`jakarta.servlet.*`），編譯完成後之 WAR 檔可直接部署至主流現代 Web 容器：
 
 | Web 容器 | 版本支援 | 部署方式 |
 |---|---|---|
-| **Jetty 12.x** | 12.1.x+（推薦首選） | **原生支援**：啟用內建 `ee10` 模組：<br/>`java -jar start.jar --add-modules=server,http,ee10-deploy,ee10-webapp`<br/>亦可直接使用內建之綠色可攜版（`jtrac-ng-3.0.0-beta-portable.zip`）雙擊執行。 |
+| **Jetty 12.x** | 12.1.x+（推薦首選） | **原生支援**：啟用內建 `ee10` 模組：<br/>`java -jar start.jar --add-modules=server,http,ee10-deploy,ee10-webapp`<br/>亦可直接使用內建之綠色可攜版（`jtrac-ng-3.0.0-portable.zip`）雙擊執行。 |
 | **Tomcat 10.x / 11.x** | 10.1.x / 11.0.x | **原生支援**：原生採用 Jakarta EE 10，直接將 `target/jtrac.war` 複製至 `webapps/ROOT.war` 即可開箱啟動。 |
-| **Docker 映像** | 3.0.0-beta | **官方推薦**：基於 `jetty:12-jdk21-eclipse-temurin`，支援一鍵容器化部署。 |
+| **Docker 映像** | 3.0.0 | **官方推薦**：基於 `jetty:12-jdk21-eclipse-temurin`，支援一鍵容器化部署。 |
 
 ---
 
@@ -122,7 +122,7 @@ JTrac NG 3.0.0-beta 核心採用 **Jakarta EE 10 / Servlet 6.0** 規範（`jakar
 ### 6.1 建置成功檢查清單
 編譯完成後，請確認以下產物是否已正確生成：
 - [ ] `target/jtrac.war`（檔案大小約 50~56 MB，內含完整 Jakarta EE 10 函式庫）
-- [ ] 若執行可攜版打包，確認 `target/jtrac-ng-3.0.0-beta-portable.zip`（約 98 MB）已生成
+- [ ] 若執行可攜版打包，確認 `target/jtrac-ng-3.0.0-portable.zip`（約 98 MB）已生成
 - [ ] 若打包 CLI 工具，確認 `tools/jtrac-exporter.jar` 是否存在
 
 ### 6.2 常見建置問題排查

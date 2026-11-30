@@ -5,16 +5,16 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
 echo "=========================================================="
-echo "  JTrac NG (v3.0.0-beta) Portable Package Builder"
+echo "  JTrac NG (v3.0.0) Portable Package Builder"
 echo "=========================================================="
 
 JETTY_ZIP_OVERRIDE="${1:-}"
 JETTY_DIR="$DIR/tools/jetty"
 WAR_FILE="$DIR/target/jtrac.war"
 OUTPUT_DIR="$DIR/target"
-OUTPUT_ZIP="$OUTPUT_DIR/jtrac-ng-3.0.0-beta-portable.zip"
+OUTPUT_ZIP="$OUTPUT_DIR/jtrac-ng-3.0.0-portable.zip"
 STAGING_ROOT="$OUTPUT_DIR/portable-staging"
-BUNDLE_DIR="$STAGING_ROOT/jtrac-ng-3.0.0-beta-portable"
+BUNDLE_DIR="$STAGING_ROOT/jtrac-ng-3.0.0-portable"
 
 mkdir -p "$JETTY_DIR"
 
@@ -196,7 +196,7 @@ rm -f "$OUTPUT_ZIP"
 )
 
 # Also sync to unzipped directory in output directory for immediate local use
-UNZIPPED_TARGET="$OUTPUT_DIR/jtrac-ng-3.0.0-beta-portable"
+UNZIPPED_TARGET="$OUTPUT_DIR/jtrac-ng-3.0.0-portable"
 rm -rf "$UNZIPPED_TARGET"
 mkdir -p "$UNZIPPED_TARGET"
 cp -r "$BUNDLE_DIR"/* "$UNZIPPED_TARGET"/

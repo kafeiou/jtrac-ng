@@ -1,22 +1,22 @@
-﻿# JTrac NG リリースノート (Release Notes) - 3.0.0-beta
+# JTrac NG リリースノート (Release Notes) - 3.0.0
 
-[English](release-3.0.0-beta_en.md) | [繁體中文](release-3.0.0-beta_zh-TW.md) | [简体中文](release-3.0.0-beta_zh-CN.md) | [日本語](release-3.0.0-beta_ja.md) | [Tiếng Việt](release-3.0.0-beta_vi.md) | [Deutsch](release-3.0.0-beta_de.md) | [Español](release-3.0.0-beta_es.md) | [Français](release-3.0.0-beta_fr.md)
+[English](release-3.0.0_en.md) | [繁體中文](release-3.0.0_zh-TW.md) | [简体中文](release-3.0.0_zh-CN.md) | [日本語](release-3.0.0_ja.md) | [Tiếng Việt](release-3.0.0_vi.md) | [Deutsch](release-3.0.0_de.md) | [Español](release-3.0.0_es.md) | [Français](release-3.0.0_fr.md)
 
 ---
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](../../license.txt)
-[![Version](https://img.shields.io/badge/Version-3.0.0--beta-orange.svg)](../../pom.xml)
-[![Status](https://img.shields.io/badge/Status-Beta%20Preview-yellow.svg)](release-3.0.0-beta_ja.md)
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](../../pom.xml)
+[![Status](https://img.shields.io/badge/Status-Stable%20Release-brightgreen.svg)](release-3.0.0_ja.md)
 [![Wicket](https://img.shields.io/badge/Wicket-10.12.0-blue.svg)](https://wicket.apache.org/)
 [![Spring](https://img.shields.io/badge/Spring-6.2.19-brightgreen.svg)](https://spring.io/)
 [![Jetty](https://img.shields.io/badge/Jetty-12.1%20EE10-blue.svg)](https://eclipse.dev/jetty/)
 [![Dependabot](https://img.shields.io/badge/Vulnerabilities-0%20Clean-brightgreen.svg)](https://github.com/kafeiou/jtrac-ng/security/dependabot)
 
-> [!NOTE]
-> **現在のステータス：Beta テストプレビュー版 (Pre-release / Beta Preview) - 未確定版**  
-> 本ドキュメントは動的リリースノート（Living Release Notes）です。Beta 実装検証期間中に行われる今後の機能追加、パラメータ調整、不具合修正は随時ここに自動追記されます。
+> [!TIP]
+> **正式安定版 (v3.0.0 Stable Release)**  
+> JTrac NG 3.0.0 はすべての Beta 検証を完了し、本番環境向けに正式リリースされました。
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 1. バージョン概要と主要ハイライト
 
-JTrac NG 3.0.0-beta は、2.0.0 のアーキテクチャ刷新を土台として、革新的な **AI メール問い合わせアシスタント (Ollama 連携 AI Query Copilot)** を導入。基盤 XML パーサーを更新して Java 11 環境での非推奨リフレクション警告を完全に解消し、UI アクセシビリティ（4段階フォント拡大と A+++ モード、3ステートテーマ切替）および本番セキュリティを大幅に強化しました。
+JTrac NG 3.0.0 は、2.0.0 のアーキテクチャ刷新を土台として、革新的な **AI メール問い合わせアシスタント (Ollama 連携 AI Query Copilot)** を導入。基盤 XML パーサーを更新して Java 11 環境での非推奨リフレクション警告を完全に解消し、UI アクセシビリティ（4段階フォント拡大と A+++ モード、3ステートテーマ切替）および本番セキュリティを大幅に強化しました。
 
 ---
 
@@ -151,8 +151,8 @@ JTrac NG 3.0.0-beta は、2.0.0 のアーキテクチャ刷新を土台として
 6. **Docker ビルドスクリプトのガイダンスと Git Tag 競合防止**:
    - `docker/build.bat` および `docker/build.sh` に起動時ヒントを追加し、ビルドマシンで Tag の上書きやローカル差分が発生した際の一発同期コマンド（`git fetch --tags -f && git reset --hard origin/master`）を案内。
    - `docker/` 配下に 8 言語対応のビルドガイドを整備し、トラブルシューティング章を追加。
-7. **JTrac NG へのリブランディングおよびセマンティックバージョニング躍進 (v3.0.0-beta)**：
-   - プロジェクト名称を **JTrac NG** (Next Generation) に一新し、バージョンを **3.0.0-beta** に繰り上げ。15年前の旧 JTrac 2.1.0/2.3.x との検索競合を根本解消し、Google SEO での独立した露出を飛躍的に強化。
+7. **JTrac NG へのリブランディングおよびセマンティックバージョニング躍進 (v3.0.0)**：
+   - プロジェクト名称を **JTrac NG** (Next Generation) に一新し、バージョンを **3.0.0** に繰り上げ。15年前の旧 JTrac 2.1.0/2.3.x との検索競合を根本解消し、Google SEO での独立した露出を飛躍的に強化。
    - 公式リポジトリ URL を [https://github.com/kafeiou/jtrac-ng](https://github.com/kafeiou/jtrac-ng) へ完全移行し、Web フッター、モバイルナビゲーション、Maven POM を同期更新。
 8. **Lucene 全文検索および履歴表示の包括的近代化 (サブトークン分解・ワイルドカード拡張・履歴表示デフォルト化)**：
    - **サブトークン分詞器 (`SubTokenFilter`)**：メールアドレス（例: `user@gmail.com`）や複合ファイル名（例: `thunderbird_gmail.pdf`）を構成要素トークン（`user`, `gmail`, `com`, `thunderbird`, `pdf`）へ自動分割。単一単語 `gmail` の検索でメールや添付ファイル名を自然かつ確実にヒット。
@@ -181,7 +181,7 @@ JTrac NG 3.0.0-beta は、2.0.0 のアーキテクチャ刷新を土台として
 ---
 
 12. **ポータブル版配布とワンクリック起動／停止スクリプト (Portable Standalone Distribution & Start/Stop Scripts)**：
-    - **自己完結型スタンドアロン配布**：jtrac-ng-3.0.0-beta-portable.zip の出力をサポート。Jetty 12.1 (EE10) サーバーと JTrac NG WAR を内包し、Java 21+ 環境下で解凍後すぐに起動可能。外部サーブレットコンテナの個別セットアップが不要です。
+    - **自己完結型スタンドアロン配布**：jtrac-ng-3.0.0-portable.zip の出力をサポート。Jetty 12.1 (EE10) サーバーと JTrac NG WAR を内包し、Java 21+ 環境下で解凍後すぐに起動可能。外部サーブレットコンテナの個別セットアップが不要です。
     - **クロスプラットフォーム起動・停止スクリプト**：Windows 用 (start.bat / stop.bat) および Linux / macOS 用 (start.sh / stop.sh) スクリプトを提供。Java 21 自動検出、ポート競合警告、カスタムポート指定（例: start.bat 8888）、起動 4 秒後のブラウザ自動オープン (http://localhost:8080/) を備えています。
     - **ゼロレジデューな完全データ分離 (./data)**：-Djtrac.home によりデータ保存先をポータブルフォルダ内の ./data に自動固定。組み込み HSQLDB データベース、添付ファイル、Lucene 全文検索インデックスを完全分離し、システム領域に一切のゴミを残しません。
     - **Maven Profile ワンコマンドビルド**：pom.xml に <profile><id>portable</id></profile> を追加し、mvn package -Pportable またはルートの package-portable.bat / ./package-portable.sh で手軽にパッケージング可能です。
@@ -225,7 +225,7 @@ JTrac NG 3.0.0-beta は、2.0.0 のアーキテクチャ刷新を土台として
 ## 7. アップグレードと互換性ガイド
 
 - **データベース移行**：2.3.3-2.0.0 と完全互換であり、**SQL 移行スクリプトの実行は不要**です。
-- **ポータブル版の実行**：jtrac-ng-3.0.0-beta-portable.zip をダウンロード・解凍後、start.bat (Windows) または ./start.sh (Linux / macOS) を実行するだけですぐに利用できます（初期管理者: dmin / dmin、Java 21+ 必須）。
+- **ポータブル版の実行**：jtrac-ng-3.0.0-portable.zip をダウンロード・解凍後、start.bat (Windows) または ./start.sh (Linux / macOS) を実行するだけですぐに利用できます（初期管理者: dmin / dmin、Java 21+ 必須）。
 - **WAR デプロイ**：`target/jtrac.war` を既存の `ROOT.war` に上書き配置するだけで完了します。
 - **関連ドキュメント**：
   - [JTrac AI メール問い合わせ＆プロンプト作成 実践ガイド](../llm/PROMPT_EXAMPLES_ja.md)

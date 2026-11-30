@@ -1,22 +1,22 @@
-﻿# JTrac NG Versionshinweise (Release Notes) - 3.0.0-beta
+# JTrac NG Versionshinweise (Release Notes) - 3.0.0
 
-[English](release-3.0.0-beta_en.md) | [繁體中文](release-3.0.0-beta_zh-TW.md) | [简体中文](release-3.0.0-beta_zh-CN.md) | [日本語](release-3.0.0-beta_ja.md) | [Tiếng Việt](release-3.0.0-beta_vi.md) | [Deutsch](release-3.0.0-beta_de.md) | [Español](release-3.0.0-beta_es.md) | [Français](release-3.0.0-beta_fr.md)
+[English](release-3.0.0_en.md) | [繁體中文](release-3.0.0_zh-TW.md) | [简体中文](release-3.0.0_zh-CN.md) | [日本語](release-3.0.0_ja.md) | [Tiếng Việt](release-3.0.0_vi.md) | [Deutsch](release-3.0.0_de.md) | [Español](release-3.0.0_es.md) | [Français](release-3.0.0_fr.md)
 
 ---
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](../../license.txt)
-[![Version](https://img.shields.io/badge/Version-3.0.0--beta-orange.svg)](../../pom.xml)
-[![Status](https://img.shields.io/badge/Status-Beta%20Preview-yellow.svg)](release-3.0.0-beta_de.md)
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](../../pom.xml)
+[![Status](https://img.shields.io/badge/Status-Stable%20Release-brightgreen.svg)](release-3.0.0_de.md)
 [![Wicket](https://img.shields.io/badge/Wicket-10.12.0-blue.svg)](https://wicket.apache.org/)
 [![Spring](https://img.shields.io/badge/Spring-6.2.19-brightgreen.svg)](https://spring.io/)
 [![Jetty](https://img.shields.io/badge/Jetty-12.1%20EE10-blue.svg)](https://eclipse.dev/jetty/)
 [![Dependabot](https://img.shields.io/badge/Vulnerabilities-0%20Clean-brightgreen.svg)](https://github.com/kafeiou/jtrac-ng/security/dependabot)
 
-> [!NOTE]
-> **Aktueller Status: Beta-Vorschauversion (Pre-release / Beta Preview)**  
-> Dieses Dokument ist ein lebendiges Änderungsprotokoll (Living Release Notes). Während der Beta-Testphase werden alle nachfolgenden Funktionserweiterungen, Parameteranpassungen und Bugfixes kontinuierlich hier ergänzt.
+> [!TIP]
+> **Offizielle stabile Version (v3.0.0 Stable Release)**  
+> JTrac NG 3.0.0 hat die Beta-Verifizierung abgeschlossen und ist nun offiziell für den Produktivbetrieb freigegeben.
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 1. Wichtigste Highlights im Überblick
 
-Aufbauend auf der Architekturmodernisierung von Version 2.0.0 führt JTrac NG 3.0.0-beta den innovativen **KI-E-Mail-Abfrageassistenten (AI Query Copilot via Ollama)** ein, aktualisiert die zugrundeliegende XML-Engine zur vollständigen Behebung von Java-11-Warnungen, verbessert die Barrierefreiheit der Benutzeroberfläche (4-stufige Schriftgrößenskalierung mit A+++-Modus, 3-Zustands-Theme-Umschalter) und verstärkt die Systemsicherheit.
+Aufbauend auf der Architekturmodernisierung von Version 2.0.0 führt JTrac NG 3.0.0 den innovativen **KI-E-Mail-Abfrageassistenten (AI Query Copilot via Ollama)** ein, aktualisiert die zugrundeliegende XML-Engine zur vollständigen Behebung von Java-11-Warnungen, verbessert die Barrierefreiheit der Benutzeroberfläche (4-stufige Schriftgrößenskalierung mit A+++-Modus, 3-Zustands-Theme-Umschalter) und verstärkt die Systemsicherheit.
 
 ---
 
@@ -146,8 +146,8 @@ Aufbauend auf der Architekturmodernisierung von Version 2.0.0 führt JTrac NG 3.
 5. **Docker-Build-Skripte & Git-Tag-Konfliktbehebung**:
    - Startmeldungen in `docker/build.bat` und `docker/build.sh` mit Schnell-Synchronisierungsanweisungen (`git fetch --tags -f && git reset --hard origin/master`) bei Tag-Überschreibungen oder lokalen Build-Artefakten hinzugefügt.
    - Vollständige 8-sprachige `docker/`-Dokumentation mit Anleitungen zur Fehlerbehebung bei der Quellcodesynchronisierung bereitgestellt.
-7. **Rebranding zu JTrac NG & Versionssprung auf Semantic Versioning (v3.0.0-beta)**:
-   - Offizielles Rebranding zu **JTrac NG** (Next Generation) und Versionssprung auf **3.0.0-beta**, wodurch 15 Jahre alte Suchkollisionen mit Legacy-JTrac 2.1.0/2.3.x eliminiert und die Google-SEO-Auffindbarkeit maximiert werden.
+7. **Rebranding zu JTrac NG & Versionssprung auf Semantic Versioning (v3.0.0)**:
+   - Offizielles Rebranding zu **JTrac NG** (Next Generation) und Versionssprung auf **3.0.0**, wodurch 15 Jahre alte Suchkollisionen mit Legacy-JTrac 2.1.0/2.3.x eliminiert und die Google-SEO-Auffindbarkeit maximiert werden.
    - Vollständige Migration des offiziellen Repositorys nach [https://github.com/kafeiou/jtrac-ng](https://github.com/kafeiou/jtrac-ng), inklusive Synchronisation der Web-Footer, mobilen Navigationsleiste und Maven-POMs.
 8. **Modernisierung der Lucene-Volltextsuche & Historienanzeige (Sub-Tokens, Wildcard-Erweiterung & Standard-Historienansicht)**:
    - **Sub-Token-Filter (`SubTokenFilter`)**: Teilt E-Mail-Adressen (z. B. `user@gmail.com`) und zusammengesetzte Dateinamen (z. B. `thunderbird_gmail.pdf`) in Teil-Tokens (`user`, `gmail`, `com`, `thunderbird`, `pdf`) auf, sodass Suchen nach `gmail` E-Mails und Anhänge zuverlässig finden.
@@ -176,7 +176,7 @@ Aufbauend auf der Architekturmodernisierung von Version 2.0.0 führt JTrac NG 3.
 ---
 
 12. **Portable Standalone-Distribution & Start-/Stopp-Skripte**:
-    - **Autonomes Bundle**: Unterstützt die Erstellung von jtrac-ng-3.0.0-beta-portable.zip mit integriertem Jetty 12.1 (EE10) Server und JTrac NG WAR. Läuft direkt unter Java 21+ ohne manuelle Webserver-Installation.
+    - **Autonomes Bundle**: Unterstützt die Erstellung von jtrac-ng-3.0.0-portable.zip mit integriertem Jetty 12.1 (EE10) Server und JTrac NG WAR. Läuft direkt unter Java 21+ ohne manuelle Webserver-Installation.
     - **Plattformübergreifende Skripte**: Bereitstellung von Start- und Stopp-Skripten für Windows (start.bat / stop.bat) und Linux / macOS (start.sh / stop.sh) mit automatischer Java 21-Erkennung, Port-Konfliktprüfung, benutzerdefiniertem Port-Parameter (z. B. start.bat 8888) und automatischem Browseraufruf von http://localhost:8080/.
     - **Isolierter Datenspeicher (./data)**: Bindet das Datenverzeichnis über -Djtrac.home an ./data innerhalb des Verzeichnisses. HSQLDB, Dateianhänge und Lucene-Index bleiben vollständig isoliert ohne Rückstände im System.
     - **Maven Profile Build**: Integration über <profile><id>portable</id></profile> in pom.xml via mvn package -Pportable oder direkt über package-portable.bat / ./package-portable.sh.
@@ -220,7 +220,7 @@ Aufbauend auf der Architekturmodernisierung von Version 2.0.0 führt JTrac NG 3.
 ## 7. Upgrade- und Kompatibilitätshinweise
 
 - **Datenbank**: Vollständig abwärtskompatibel zu Version 2.3.3-2.0.0; **kein Migrationsskript erforderlich**.
-- **Portable Distribution**: Laden Sie jtrac-ng-3.0.0-beta-portable.zip herunter, entpacken Sie es und starten Sie start.bat (Windows) oder ./start.sh (Linux / macOS) (Standard-Login: dmin / dmin; Java 21+ erforderlich).
+- **Portable Distribution**: Laden Sie jtrac-ng-3.0.0-portable.zip herunter, entpacken Sie es und starten Sie start.bat (Windows) oder ./start.sh (Linux / macOS) (Standard-Login: dmin / dmin; Java 21+ erforderlich).
 - **Bereitstellung**: Ersetzen Sie die vorhandene `ROOT.war` durch `target/jtrac.war`.
 - **Weiterführende Links**:
   - [JTrac AI E-Mail-Abfragen & Prompt-Leitfaden](../llm/PROMPT_EXAMPLES_de.md)

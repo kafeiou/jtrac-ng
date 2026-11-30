@@ -1,22 +1,22 @@
-﻿# JTrac NG 發布說明 (Release Notes) - 3.0.0-beta
+# JTrac NG 發布說明 (Release Notes) - 3.0.0
 
-[English](release-3.0.0-beta_en.md) | [繁體中文](release-3.0.0-beta_zh-TW.md) | [简体中文](release-3.0.0-beta_zh-CN.md) | [日本語](release-3.0.0-beta_ja.md) | [Tiếng Việt](release-3.0.0-beta_vi.md) | [Deutsch](release-3.0.0-beta_de.md) | [Español](release-3.0.0-beta_es.md) | [Français](release-3.0.0-beta_fr.md)
+[English](release-3.0.0_en.md) | [繁體中文](release-3.0.0_zh-TW.md) | [简体中文](release-3.0.0_zh-CN.md) | [日本語](release-3.0.0_ja.md) | [Tiếng Việt](release-3.0.0_vi.md) | [Deutsch](release-3.0.0_de.md) | [Español](release-3.0.0_es.md) | [Français](release-3.0.0_fr.md)
 
 ---
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](../../license.txt)
-[![Version](https://img.shields.io/badge/Version-3.0.0--beta-orange.svg)](../../pom.xml)
-[![Status](https://img.shields.io/badge/Status-Beta%20Preview-yellow.svg)](release-3.0.0-beta_zh-TW.md)
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](../../pom.xml)
+[![Status](https://img.shields.io/badge/Status-Stable%20Release-brightgreen.svg)](release-3.0.0_zh-TW.md)
 [![Wicket](https://img.shields.io/badge/Wicket-10.12.0-blue.svg)](https://wicket.apache.org/)
 [![Spring](https://img.shields.io/badge/Spring-6.2.19-brightgreen.svg)](https://spring.io/)
 [![Jetty](https://img.shields.io/badge/Jetty-12.1%20EE10-blue.svg)](https://eclipse.dev/jetty/)
 [![Dependabot](https://img.shields.io/badge/Vulnerabilities-0%20Clean-brightgreen.svg)](https://github.com/kafeiou/jtrac-ng/security/dependabot)
 
-> [!NOTE]
-> **當前狀態：Beta 測試預覽版 (Pre-release / Beta Preview) - 尚未正式封版**  
-> 本文件為動態發布日誌（Living Release Notes）。在 Beta 實測期間，所有後續的新增功能、參數微調與 Bug 修正將自動即時追加於此文件。
+> [!TIP]
+> **正式穩定版本 (v3.0.0 Stable Release)**  
+> JTrac NG 3.0.0 已完成所有 Beta 實機驗證與穩定度測試，現已正式封版發布，適用於生產環境部署。
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 一、版本核心亮點概述
 
-JTrac NG 3.0.0-beta 在 2.0.0 核心現代化架構的基礎上，引進了革命性的 **AI 智慧郵件查詢秘書 (AI Query Copilot with Ollama)**、升級底層 XML 解析器徹底消除 Java 11 反射存取警告、大幅強化使用者介面無障礙體驗（四段式字級縮放與 A+++ 模式、三態深淺主題）、全面升級至 **JDK 21 LTS + Jakarta EE 10 (Servlet 6.0) + Spring Framework 6.2 + Jetty 12.1 EE10**，並達成 **GitHub Dependabot 安全弱點 100% 清零 (0 Vulnerabilities)**。
+JTrac NG 3.0.0 在 2.0.0 核心現代化架構的基礎上，引進了革命性的 **AI 智慧郵件查詢秘書 (AI Query Copilot with Ollama)**、升級底層 XML 解析器徹底消除 Java 11 反射存取警告、大幅強化使用者介面無障礙體驗（四段式字級縮放與 A+++ 模式、三態深淺主題）、全面升級至 **JDK 21 LTS + Jakarta EE 10 (Servlet 6.0) + Spring Framework 6.2 + Jetty 12.1 EE10**，並達成 **GitHub Dependabot 安全弱點 100% 清零 (0 Vulnerabilities)**。
 
 ---
 
@@ -166,8 +166,8 @@ JTrac NG 3.0.0-beta 在 2.0.0 核心現代化架構的基礎上，引進了革�
 6. **Docker 建置腳本防呆與 Git 同步指引 (Docker Build Tips & Sync Guidance)**：
    - 於 `docker/build.bat` 與 `docker/build.sh` 終端機加入啟動提示，提醒編譯前遇 Tag 衝突或檔案異動時之一鍵同步指令（`git fetch --tags -f && git reset --hard origin/master`）。
    - 於 `docker/` 提供完整 8 語系建置說明文件，追加常見問題與 Tag 衝突排除指引。
-7. **JTrac NG 品牌重塑與語義化版本躍升 (JTrac NG Rebranding & v3.0.0-beta)**：
-   - 專案全面升級為 **JTrac NG**（Next Generation），版本號躍升為 **3.0.0-beta**，徹底告別 15 年前老舊 JTrac 2.1.0/2.3.x 歷史搜尋衝突，大幅提升 Google SEO 獨立識別度與曝光度。
+7. **JTrac NG 品牌重塑與語義化版本躍升 (JTrac NG Rebranding & v3.0.0)**：
+   - 專案全面升級為 **JTrac NG**（Next Generation），版本號躍升為 **3.0.0**，徹底告別 15 年前老舊 JTrac 2.1.0/2.3.x 歷史搜尋衝突，大幅提升 Google SEO 獨立識別度與曝光度。
    - 官方倉庫網址全面遷移至 [https://github.com/kafeiou/jtrac-ng](https://github.com/kafeiou/jtrac-ng)，網頁頁尾、行動端導覽列與 Maven POM 描述檔同步更新。
 8. **Lucene 全文檢索與歷史歷程全面現代化 (Subtokens, Wildcard Expansion & Show History Default)**：
    - **子詞分詞器 (`SubTokenFilter`)**：自動將 Email 信箱（如 `user@gmail.com`）與複合檔名（如 `thunderbird_gmail.pdf`）拆解出子詞 Token（`user`、`gmail`、`com`、`thunderbird`、`pdf`），使搜尋單詞 `gmail` 時能自然精準命中信箱與附件。
@@ -196,7 +196,7 @@ JTrac NG 3.0.0-beta 在 2.0.0 核心現代化架構的基礎上，引進了革�
 ---
 
 12. **綠色免安裝可攜版發行與一鍵啟動腳本 (Portable Standalone Distribution & Start/Stop Scripts)**：
-    - **自給自足獨立封裝**：支援產出 jtrac-ng-3.0.0-beta-portable.zip，內建 Jetty 12.1 (EE10) 伺服器與 JTrac NG WAR，解壓縮即可在具備 Java 21+ 之環境下立即執行，徹底免除外部應用伺服器安裝配置程序。
+    - **自給自足獨立封裝**：支援產出 jtrac-ng-3.0.0-portable.zip，內建 Jetty 12.1 (EE10) 伺服器與 JTrac NG WAR，解壓縮即可在具備 Java 21+ 之環境下立即執行，徹底免除外部應用伺服器安裝配置程序。
     - **跨平台一鍵啟閉腳本**：提供 Windows (start.bat / stop.bat) 與 Linux / macOS (start.sh / stop.sh) 啟閉腳本，具備 Java 21 執行期環境自動偵測、連接埠佔用警示、自訂埠號傳參（如 start.bat 8888）以及啟動 4 秒後自動開啟預設瀏覽器連線至 http://localhost:8080/。
     - **純粹綠色資料隔離 (./data)**：系統啟動時自動透過 -Djtrac.home 將資料目錄綁定至可攜包內部之 ./data，內建 HSQLDB 資料庫、附件檔案、Lucene 全文索引完全收攏，系統磁區與 AppData 零殘留，隨身碟即插即用、整包複製即可備份遷移。
     - **Maven Profile 一鍵打包**：於 pom.xml 整合 <profile><id>portable</id></profile>，執行 mvn package -Pportable 即可跨平台自動觸發打包流程；亦可直接於專案根目錄執行 package-portable.bat 或 ./package-portable.sh。

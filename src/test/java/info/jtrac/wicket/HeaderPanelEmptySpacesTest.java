@@ -49,7 +49,7 @@ public class HeaderPanelEmptySpacesTest {
                             return allSpaces;
                         }
                         if ("getReleaseVersion".equals(name)) {
-                            return "3.0.0-beta";
+                            return "3.0.0";
                         }
                         if ("getReleaseTimestamp".equals(name)) {
                             return "20261124";

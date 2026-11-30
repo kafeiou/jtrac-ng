@@ -1,22 +1,22 @@
-﻿# Ghi chú Phát hành JTrac NG (Release Notes) - 3.0.0-beta
+# Ghi chú Phát hành JTrac NG (Release Notes) - 3.0.0
 
-[English](release-3.0.0-beta_en.md) | [繁體中文](release-3.0.0-beta_zh-TW.md) | [简体中文](release-3.0.0-beta_zh-CN.md) | [日本語](release-3.0.0-beta_ja.md) | [Tiếng Việt](release-3.0.0-beta_vi.md) | [Deutsch](release-3.0.0-beta_de.md) | [Español](release-3.0.0-beta_es.md) | [Français](release-3.0.0-beta_fr.md)
+[English](release-3.0.0_en.md) | [繁體中文](release-3.0.0_zh-TW.md) | [简体中文](release-3.0.0_zh-CN.md) | [日本語](release-3.0.0_ja.md) | [Tiếng Việt](release-3.0.0_vi.md) | [Deutsch](release-3.0.0_de.md) | [Español](release-3.0.0_es.md) | [Français](release-3.0.0_fr.md)
 
 ---
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](../../license.txt)
-[![Version](https://img.shields.io/badge/Version-3.0.0--beta-orange.svg)](../../pom.xml)
-[![Status](https://img.shields.io/badge/Status-Beta%20Preview-yellow.svg)](release-3.0.0-beta_vi.md)
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](../../pom.xml)
+[![Status](https://img.shields.io/badge/Status-Stable%20Release-brightgreen.svg)](release-3.0.0_vi.md)
 [![Wicket](https://img.shields.io/badge/Wicket-10.12.0-blue.svg)](https://wicket.apache.org/)
 [![Spring](https://img.shields.io/badge/Spring-6.2.19-brightgreen.svg)](https://spring.io/)
 [![Jetty](https://img.shields.io/badge/Jetty-12.1%20EE10-blue.svg)](https://eclipse.dev/jetty/)
 [![Dependabot](https://img.shields.io/badge/Vulnerabilities-0%20Clean-brightgreen.svg)](https://github.com/kafeiou/jtrac-ng/security/dependabot)
 
-> [!NOTE]
-> **Trạng thái hiện tại: Bản xem trước thử nghiệm Beta (Pre-release / Beta Preview)**  
-> Tài liệu này là nhật ký phát hành động (Living Release Notes). Trong giai đoạn thử nghiệm Beta, mọi tính năng bổ sung, tinh chỉnh cấu hình và sửa lỗi tiếp theo sẽ được tự động cập nhật liên tục vào đây.
+> [!TIP]
+> **Phiên bản ổn định chính thức (v3.0.0 Stable Release)**  
+> JTrac NG 3.0.0 đã hoàn tất kiểm thử Beta và chính thức phát hành cho môi trường vận hành thực tế.
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 1. Tổng quan về các điểm nổi bật
 
-Kế thừa kiến trúc hiện đại từ phiên bản 2.0.0, JTrac NG 3.0.0-beta giới thiệu **Trợ lý truy vấn Email AI (AI Query Copilot tích hợp Ollama)**, nâng cấp trình phân tích cú pháp XML để loại bỏ hoàn toàn cảnh báo truy cập phản chiếu trên Java 11, tăng cường khả năng tiếp cận (chế độ phóng chữ 4 mức với A+++, chuyển đổi theme sáng/tối 3 trạng thái) và củng cố bảo mật toàn diện.
+Kế thừa kiến trúc hiện đại từ phiên bản 2.0.0, JTrac NG 3.0.0 giới thiệu **Trợ lý truy vấn Email AI (AI Query Copilot tích hợp Ollama)**, nâng cấp trình phân tích cú pháp XML để loại bỏ hoàn toàn cảnh báo truy cập phản chiếu trên Java 11, tăng cường khả năng tiếp cận (chế độ phóng chữ 4 mức với A+++, chuyển đổi theme sáng/tối 3 trạng thái) và củng cố bảo mật toàn diện.
 
 ---
 
@@ -147,8 +147,8 @@ Kế thừa kiến trúc hiện đại từ phiên bản 2.0.0, JTrac NG 3.0.0-b
 5. **Hướng dẫn tập lệnh Docker Build & Phòng chống xung đột thẻ Git**:
    - Thêm thông báo hướng dẫn khi khởi chạy trong `docker/build.bat` và `docker/build.sh` với lệnh đồng bộ nhanh (`git fetch --tags -f && git reset --hard origin/master`) khi gặp lỗi ghi đè thẻ Tag hoặc sai khác mã nguồn.
    - Hoàn thiện tài liệu `docker/` chuẩn 8 ngôn ngữ kèm mục xử lý sự cố đồng bộ.
-7. **Tái định vị thương hiệu JTrac NG & Nâng cấp phiên bản ngữ nghĩa (v3.0.0-beta)**:
-   - Chính thức nâng cấp thương hiệu dự án thành **JTrac NG** (Next Generation) và nhảy vọt phiên bản lên **3.0.0-beta**, giải quyết triệt để xung đột tìm kiếm 15 năm với bản cũ 2.1.0/2.3.x trên Google SEO.
+7. **Tái định vị thương hiệu JTrac NG & Nâng cấp phiên bản ngữ nghĩa (v3.0.0)**:
+   - Chính thức nâng cấp thương hiệu dự án thành **JTrac NG** (Next Generation) và nhảy vọt phiên bản lên **3.0.0**, giải quyết triệt để xung đột tìm kiếm 15 năm với bản cũ 2.1.0/2.3.x trên Google SEO.
    - Di chuyển kho lưu trữ chính thức sang [https://github.com/kafeiou/jtrac-ng](https://github.com/kafeiou/jtrac-ng), đồng bộ chân trang Web, thanh điều hướng di động và mô tả Maven POM.
 8. **Hiện đại hóa toàn diện tìm kiếm toàn văn Lucene và xem lịch sử (Tách Sub-token, mở rộng ký tự đại diện & mặc định hiển thị lịch sử)**:
    - **Bộ tách Sub-token (`SubTokenFilter`)**: Tự động phân tách Email (ví dụ `user@gmail.com`) và tên tệp phức hợp (ví dụ `thunderbird_gmail.pdf`) thành các token thành phần (`user`, `gmail`, `com`, `thunderbird`, `pdf`), giúp tìm kiếm từ đơn `gmail` khớp chính xác email và tệp đính kèm.
@@ -177,7 +177,7 @@ Kế thừa kiến trúc hiện đại từ phiên bản 2.0.0, JTrac NG 3.0.0-b
 ---
 
 12. **Bản phân phối di động (Portable Standalone) & Tập lệnh Khởi động/Dừng**:
-    - **Đóng gói độc lập tự túc**: Hỗ trợ tạo jtrac-ng-3.0.0-beta-portable.zip tích hợp sẵn máy chủ Jetty 12.1 (EE10) và WAR JTrac NG, giải nén và chạy ngay lập tức trên môi trường Java 21+ mà không cần cài đặt máy chủ servlet bên ngoài.
+    - **Đóng gói độc lập tự túc**: Hỗ trợ tạo jtrac-ng-3.0.0-portable.zip tích hợp sẵn máy chủ Jetty 12.1 (EE10) và WAR JTrac NG, giải nén và chạy ngay lập tức trên môi trường Java 21+ mà không cần cài đặt máy chủ servlet bên ngoài.
     - **Tập lệnh đa nền tảng**: Cung cấp tập lệnh cho Windows (start.bat / stop.bat) và Linux / macOS (start.sh / stop.sh), tự động nhận diện Java 21, cảnh báo xung đột cổng, hỗ trợ tham số cổng tùy chỉnh (ví dụ: start.bat 8888) và tự động mở trình duyệt tới http://localhost:8080/ sau 4 giây.
     - **Cô lập dữ liệu cục bộ (./data)**: Tự động liên kết thư mục dữ liệu với ./data thông qua -Djtrac.home. Cơ sở dữ liệu HSQLDB nhúng, tệp đính kèm và chỉ mục Lucene được lưu trữ độc lập hoàn toàn, không để lại tệp rác trên hệ thống.
     - **Đóng gói bằng Maven Profile**: Tích hợp <profile><id>portable</id></profile> trong pom.xml, cho phép đóng gói qua lệnh mvn package -Pportable hoặc chạy trực tiếp package-portable.bat / ./package-portable.sh.
@@ -221,7 +221,7 @@ Kế thừa kiến trúc hiện đại từ phiên bản 2.0.0, JTrac NG 3.0.0-b
 ## 7. Hướng dẫn nâng cấp và tính tương thích
 
 - **Cơ sở dữ liệu**: Tương thích hoàn toàn với bản 2.3.3-2.0.0; **không cần chạy bất kỳ mã script nâng cấp nào**.
-- **Chạy bản Portable**: Tải xuống và giải nén jtrac-ng-3.0.0-beta-portable.zip, chạy start.bat (Windows) hoặc ./start.sh (Linux / macOS) để sử dụng ngay (tài khoản mặc định: dmin / dmin; yêu cầu Java 21+).
+- **Chạy bản Portable**: Tải xuống và giải nén jtrac-ng-3.0.0-portable.zip, chạy start.bat (Windows) hoặc ./start.sh (Linux / macOS) để sử dụng ngay (tài khoản mặc định: dmin / dmin; yêu cầu Java 21+).
 - **Triển khai**: Ghi đè tệp `target/jtrac.war` vào `ROOT.war` hiện có trên máy chủ.
 - **Tài liệu liên quan**:
   - [Hướng dẫn truy vấn Email và viết Prompt cho JTrac AI](../llm/PROMPT_EXAMPLES_vi.md)

@@ -1,4 +1,4 @@
-﻿# JTrac NG Docker Packaging & Deployment (Jetty 12.1 + Eclipse Temurin 21+)
+# JTrac NG Docker Packaging & Deployment (Jetty 12.1 + Eclipse Temurin 21+)
 
 [English](README.md) | [繁體中文](README_zh-TW.md) | [簡體中文](README_zh-CN.md) | [日本語](README_ja.md) | [Tiếng Việt](README_vi.md) | [Deutsch](README_de.md) | [Español](README_es.md) | [Français](README_fr.md)
 
@@ -23,7 +23,7 @@ From the `docker/` directory, build the image using the project root (`..`) as t
 
 ```bash
 cd docker
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng jtrac-ng:latest
 ```
 
@@ -68,7 +68,7 @@ docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtr
 If `git pull` fails on your dedicated Docker build machine or test server, use the following quick solutions:
 
 1. **Tag Overwrite Rejection (`would clobber existing tag`)**:
-   When a release tag (such as `3.0.0-beta`) is force-updated on the remote repository, Git protects existing local tags by default. Force update local tags with `-f`:
+   When a release tag (such as `3.0.0`) is force-updated on the remote repository, Git protects existing local tags by default. Force update local tags with `-f`:
    ```bash
    git pull --tags -f
    ```

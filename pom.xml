@@ -4,7 +4,7 @@
     <groupId>info.jtrac</groupId>
     <artifactId>jtrac-ng</artifactId>
     <packaging>war</packaging>
-    <version>3.0.0-beta</version>
+    <version>3.0.0</version>
     <name>JTrac NG</name>
     <description>
         JTrac NG is a modern, lightweight, and AI-powered issue-tracking web-application derived from JTrac 2.3.3.

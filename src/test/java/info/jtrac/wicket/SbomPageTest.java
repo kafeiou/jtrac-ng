@@ -120,7 +120,7 @@ public class SbomPageTest {
                     public Object invoke(Object proxy, Method method, Object[] args) {
                         String name = method.getName();
                         if ("getJtracHome".equals(name)) return homeDir;
-                        if ("getReleaseVersion".equals(name)) return "3.0.0-beta";
+                        if ("getReleaseVersion".equals(name)) return "3.0.0";
                         if ("getReleaseTimestamp".equals(name)) return "20261124";
                         if ("getDefaultLocale".equals(name)) return "en";
                         if ("getSessionTimeoutInMinutes".equals(name)) return 30;

@@ -9,9 +9,9 @@ echo       * One-click alias:           git config --global alias.sync "!git fet
 echo ======================================================================
 echo.
 echo ==> Building JTrac NG Docker image from context: ..
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 if %ERRORLEVEL% equ 0 (
-    echo ==> Build complete! Images: jtrac-ng:latest, jtrac-ng:3.0.0-beta
+    echo ==> Build complete! Images: jtrac-ng:latest, jtrac-ng:3.0.0
 ) else (
     echo ==> Build failed with error code %ERRORLEVEL%
     exit /b %ERRORLEVEL%

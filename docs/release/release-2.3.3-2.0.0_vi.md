@@ -73,7 +73,7 @@ Dự án này bắt nguồn từ phiên bản [JTrac 2.3.3 (https://jtrac.info)]
 
 ## 📜 Lịch sử Phiên bản (Release History)
 
-- **Phiên bản tiếp theo (Bản xem trước)**: [Ghi chú Phát hành JTrac NG - 3.0.0-beta](release-3.0.0-beta_vi.md)
+- **Phiên bản tiếp theo (Bản xem trước)**: [Ghi chú Phát hành JTrac NG - 3.0.0](release-3.0.0_vi.md)
 - **Phiên bản trước**: [Ghi chú Phát hành JTrac NG - 2.3.3-1.0.0](release-2.3.3-1.0.0_vi.md)
 
 ---

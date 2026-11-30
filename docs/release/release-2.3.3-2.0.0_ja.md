@@ -73,7 +73,7 @@
 
 ## 📜 リリース履歴 (Release History)
 
-- **次のバージョン (プレビュー)**：[JTrac NG リリースノート - 3.0.0-beta](release-3.0.0-beta_ja.md)
+- **次のバージョン (プレビュー)**：[JTrac NG リリースノート - 3.0.0](release-3.0.0_ja.md)
 - **前のバージョン**：[JTrac NG リリースノート - 2.3.3-1.0.0](release-2.3.3-1.0.0_ja.md)
 
 ---

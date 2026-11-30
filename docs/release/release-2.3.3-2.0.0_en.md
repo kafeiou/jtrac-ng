@@ -73,7 +73,7 @@ This project is derived from [JTrac 2.3.3 (https://jtrac.info)](https://jtrac.in
 
 ## 📜 Release History
 
-- **Next Release (Preview)**: [JTrac NG Release Notes - 3.0.0-beta](release-3.0.0-beta_en.md)
+- **Next Release (Preview)**: [JTrac NG Release Notes - 3.0.0](release-3.0.0_en.md)
 - **Previous Release**: [JTrac NG Release Notes - 2.3.3-1.0.0](release-2.3.3-1.0.0_en.md)
 
 ---

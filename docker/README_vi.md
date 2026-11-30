@@ -1,4 +1,4 @@
-﻿# Đóng gói & Triển khai JTrac NG Docker (Jetty 12.1 + Eclipse Temurin 21+)
+# Đóng gói & Triển khai JTrac NG Docker (Jetty 12.1 + Eclipse Temurin 21+)
 
 [English](README.md) | [繁體中文](README_zh-TW.md) | [簡體中文](README_zh-CN.md) | [日本語](README_ja.md) | [Tiếng Việt](README_vi.md) | [Deutsch](README_de.md) | [Español](README_es.md) | [Français](README_fr.md)
 
@@ -23,7 +23,7 @@ Từ thư mục `docker`, sử dụng thư mục gốc của dự án (`..`) là
 
 ```bash
 cd docker
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng jtrac-ng:latest
 ```
 
@@ -65,7 +65,7 @@ docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtr
 Nếu lệnh `git pull` trên máy chủ build Docker hoặc máy kiểm thử bị lỗi, hãy áp dụng các giải pháp sau:
 
 1. **Lỗi từ chối ghi đè thẻ Tag (`would clobber existing tag`)**:
-   Khi một thẻ phiên bản (như `3.0.0-beta`) được cập nhật cưỡng bức trên kho lưu trữ từ xa, Git mặc định sẽ chặn việc ghi đè. Hãy thêm cờ `-f`:
+   Khi một thẻ phiên bản (như `3.0.0`) được cập nhật cưỡng bức trên kho lưu trữ từ xa, Git mặc định sẽ chặn việc ghi đè. Hãy thêm cờ `-f`:
    ```bash
    git pull --tags -f
    ```

@@ -1,22 +1,22 @@
-﻿# JTrac NG Release Notes - 3.0.0-beta
+# JTrac NG Release Notes - 3.0.0
 
-[English](release-3.0.0-beta.md) | [繁體中文](release-3.0.0-beta_zh-TW.md) | [简体中文](release-3.0.0-beta_zh-CN.md) | [日本語](release-3.0.0-beta_ja.md) | [Tiếng Việt](release-3.0.0-beta_vi.md) | [Deutsch](release-3.0.0-beta_de.md) | [Español](release-3.0.0-beta_es.md) | [Français](release-3.0.0-beta_fr.md)
+[English](release-3.0.0_en.md) | [繁體中文](release-3.0.0_zh-TW.md) | [简体中文](release-3.0.0_zh-CN.md) | [日本語](release-3.0.0_ja.md) | [Tiếng Việt](release-3.0.0_vi.md) | [Deutsch](release-3.0.0_de.md) | [Español](release-3.0.0_es.md) | [Français](release-3.0.0_fr.md)
 
 ---
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](../../license.txt)
-[![Version](https://img.shields.io/badge/Version-3.0.0--beta-orange.svg)](../../pom.xml)
-[![Status](https://img.shields.io/badge/Status-Beta%20Preview-yellow.svg)](release-3.0.0-beta.md)
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](../../pom.xml)
+[![Status](https://img.shields.io/badge/Status-Stable%20Release-brightgreen.svg)](release-3.0.0_en.md)
 [![Wicket](https://img.shields.io/badge/Wicket-10.12.0-blue.svg)](https://wicket.apache.org/)
 [![Spring](https://img.shields.io/badge/Spring-6.2.19-brightgreen.svg)](https://spring.io/)
 [![Jetty](https://img.shields.io/badge/Jetty-12.1%20EE10-blue.svg)](https://eclipse.dev/jetty/)
 [![Dependabot](https://img.shields.io/badge/Vulnerabilities-0%20Clean-brightgreen.svg)](https://github.com/kafeiou/jtrac-ng/security/dependabot)
 
-> [!NOTE]
-> **Current Status: Pre-release / Beta Preview - Living Release Notes**  
-> This document is a living release log. Throughout the Beta verification phase, any subsequent enhancements, configuration adjustments, and bug fixes will be continuously appended here.
+> [!TIP]
+> **Official Stable Release (v3.0.0)**  
+> JTrac NG 3.0.0 has completed Beta verification and is now officially released for production deployment.
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 1. Core Highlights Overview
 
-Building upon the core modernization of 2.0.0, JTrac NG 3.0.0-beta introduces the revolutionary **AI Query Copilot (powered by Ollama)**, upgrades the foundational XML engine to eliminate Java 11 reflective access warnings, dramatically enhances UI accessibility (4-stage font scaling with A+++ mode and 3-state dark/light themes), and reinforces production security.
+Building upon the core modernization of 2.0.0, JTrac NG 3.0.0 introduces the revolutionary **AI Query Copilot (powered by Ollama)**, upgrades the foundational XML engine to eliminate Java 11 reflective access warnings, dramatically enhances UI accessibility (4-stage font scaling with A+++ mode and 3-state dark/light themes), and reinforces production security.
 
 ---
 
@@ -165,8 +165,8 @@ Building upon the core modernization of 2.0.0, JTrac NG 3.0.0-beta introduces th
 6. **Docker Build Script Guidance & Git Tag Conflict Prevention**:
    - Added startup troubleshooting tips to `docker/build.bat` and `docker/build.sh` with one-click sync instructions (`git fetch --tags -f && git reset --hard origin/master`) for build machines encountering tag clobbering or local build diffs.
    - Expanded `docker/` documentation across all 8 supported languages with troubleshooting guides for build environment synchronization.
-7. **JTrac NG Rebranding & Semantic Versioning Leap (v3.0.0-beta)**:
-   - Officially rebranded the project to **JTrac NG** (Next Generation) and bumped version to **3.0.0-beta**, eliminating 15-year-old search collisions with legacy JTrac 2.1.0/2.3.x and dramatically boosting Google SEO indexation.
+7. **JTrac NG Rebranding & Semantic Versioning Leap (v3.0.0)**:
+   - Officially rebranded the project to **JTrac NG** (Next Generation) and bumped version to **3.0.0**, eliminating 15-year-old search collisions with legacy JTrac 2.1.0/2.3.x and dramatically boosting Google SEO indexation.
    - Migrated official repository to [https://github.com/kafeiou/jtrac-ng](https://github.com/kafeiou/jtrac-ng), synchronizing web footers, mobile navigation bar, and Maven POM descriptors.
 8. **Lucene Search & History Inspection Modernization (Subtokens, Wildcard Expansion & Show History Default)**:
    - **Sub-token Analyzer (`SubTokenFilter`)**: Splits emails (e.g. `user@gmail.com`) and compound filenames (e.g. `thunderbird_gmail.pdf`) into sub-tokens (`user`, `gmail`, `com`, `thunderbird`, `pdf`), enabling single-word searches like `gmail` to seamlessly match email addresses and attachment filenames.
@@ -195,7 +195,7 @@ Building upon the core modernization of 2.0.0, JTrac NG 3.0.0-beta introduces th
 ---
 
 12. **Portable Standalone Distribution & Start/Stop Scripts**:
-    - **Self-Contained Bundle**: Supports generating jtrac-ng-3.0.0-beta-portable.zip, embedding Jetty 12.1 (EE10) server and JTrac NG WAR. It runs immediately on systems with Java 21+ without requiring external servlet container setup.
+    - **Self-Contained Bundle**: Supports generating jtrac-ng-3.0.0-portable.zip, embedding Jetty 12.1 (EE10) server and JTrac NG WAR. It runs immediately on systems with Java 21+ without requiring external servlet container setup.
     - **Cross-Platform Startup/Shutdown Scripts**: Provides startup/shutdown scripts for Windows (start.bat / stop.bat) and Linux / macOS (start.sh / stop.sh), featuring automatic Java 21 detection, port conflict warnings, custom port parameter support (e.g. start.bat 8888), and auto-opening the browser at http://localhost:8080/ after 4 seconds.
     - **Zero-Residue Isolated Storage (./data)**: Automatically locks the data directory to ./data inside the portable bundle via -Djtrac.home. Embedded HSQLDB database, uploaded attachments, and Lucene search indexes remain 100% self-contained with zero residue in system temporary or AppData directories.
     - **One-Command Maven Profile Packaging**: Integrated <profile><id>portable</id></profile> into pom.xml, enabling cross-platform distribution packaging via mvn package -Pportable, or by executing package-portable.bat / ./package-portable.sh directly.
@@ -243,7 +243,7 @@ Building upon the core modernization of 2.0.0, JTrac NG 3.0.0-beta introduces th
 ## 7. Upgrade & Compatibility Guidance
 
 - **Database Upgrade**: Fully compatible with 2.3.3-2.0.0; **no schema migration script is required**.
-- **Portable Distribution**: Download and extract jtrac-ng-3.0.0-beta-portable.zip, then run start.bat (Windows) or ./start.sh (Linux / macOS) to start immediately (default credentials: dmin / dmin; Java 21+ required).
+- **Portable Distribution**: Download and extract jtrac-ng-3.0.0-portable.zip, then run start.bat (Windows) or ./start.sh (Linux / macOS) to start immediately (default credentials: dmin / dmin; Java 21+ required).
 - **WAR Deployment**: Replace the existing `ROOT.war` with `target/jtrac.war`.
 - **Related Links**:
   - [JTrac AI Email Query & Prompt Writing Practical Guide](../llm/PROMPT_EXAMPLES_en.md)

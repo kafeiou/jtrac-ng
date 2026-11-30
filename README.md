@@ -12,7 +12,7 @@ Repository: **[https://github.com/kafeiou/jtrac-ng](https://github.com/kafeiou/j
 
 A pre-configured, self-contained standalone portable distribution bundling Jetty 12.1 (EE10) and JTrac NG is available on [GitHub Releases](https://github.com/kafeiou/jtrac-ng/releases) or can be built locally:
 
-1. Download or build `jtrac-ng-3.0.0-beta-portable.zip`.
+1. Download or build `jtrac-ng-3.0.0-portable.zip`.
 2. Unzip the archive to any directory (requires Java 21+).
 3. Start the server:
    - **Windows**: Double-click `start.bat` (automatically launches browser at `http://localhost:8080/`).
@@ -39,7 +39,7 @@ A ready-to-run container image based on Eclipse Temurin 21+, Jetty 12.1 (EE10), 
 
 Run directly with Docker:
 ```bash
-docker run -d --restart=always -p 8080:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtrac-ng:3.0.0-beta
+docker run -d --restart=always -p 8080:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtrac-ng:3.0.0
 ```
 
 Access the application at `http://localhost:8888/`.
@@ -60,7 +60,7 @@ Access the application at `http://localhost:8888/`.
 | Target | Command | Output Artifact |
 |---|---|---|
 | **Standard WAR** | `mvn clean package -DskipTests` | `target/jtrac.war` |
-| **Portable Standalone ZIP** | `mvn package -Pportable -DskipTests` | `target/jtrac-ng-3.0.0-beta-portable.zip` |
+| **Portable Standalone ZIP** | `mvn package -Pportable -DskipTests` | `target/jtrac-ng-3.0.0-portable.zip` |
 | **Run Full Test Suite** | `mvn test` | 198 JUnit 5 tests |
 | **Fast Portable Script (Windows)** | `package-portable.bat` | Standalone ZIP & unzipped folder |
 | **Fast Portable Script (Linux/macOS)** | `./package-portable.sh` | Standalone ZIP & unzipped folder |
@@ -74,7 +74,7 @@ Access the application at `http://localhost:8888/`.
 
 All detailed project specifications, technical guides, and multilingual documentation are organized in the [`docs/`](docs/) directory:
 
-- **Release Notes (3.0.0-beta)**: [`docs/release/release-3.0.0-beta_en.md`](docs/release/release-3.0.0-beta_en.md)
+- **Release Notes (3.0.0)**: [`docs/release/release-3.0.0_en.md`](docs/release/release-3.0.0_en.md)
 - **Release Notes (2.3.3-2.0.0)**: [`docs/release/release-2.3.3-2.0.0_en.md`](docs/release/release-2.3.3-2.0.0_en.md)
 - **Release Notes (2.3.3-1.0.0)**: [`docs/release/release-2.3.3-1.0.0_en.md`](docs/release/release-2.3.3-1.0.0_en.md)
 - **AI Query Copilot & Prompt Guide (8 Languages)**: [`docs/llm/PROMPT_EXAMPLES_en.md`](docs/llm/PROMPT_EXAMPLES_en.md)

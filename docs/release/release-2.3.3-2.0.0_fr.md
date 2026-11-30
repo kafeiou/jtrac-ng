@@ -73,7 +73,7 @@ Ce projet est dérivé de la version [JTrac 2.3.3 (https://jtrac.info)](https://
 
 ## 📜 Historique des Versions (Release History)
 
-- **Version Suivante (Aperçu)** : [Notes de Version JTrac NG - 3.0.0-beta](release-3.0.0-beta_fr.md)
+- **Version Suivante (Aperçu)** : [Notes de Version JTrac NG - 3.0.0](release-3.0.0_fr.md)
 - **Version Précédente** : [Notes de Version JTrac NG - 2.3.3-1.0.0](release-2.3.3-1.0.0_fr.md)
 
 ---

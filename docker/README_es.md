@@ -1,4 +1,4 @@
-﻿# Empaquetado y Despliegue con Docker de JTrac NG (Jetty 12.1 + Eclipse Temurin 21+)
+# Empaquetado y Despliegue con Docker de JTrac NG (Jetty 12.1 + Eclipse Temurin 21+)
 
 [English](README.md) | [繁體中文](README_zh-TW.md) | [簡體中文](README_zh-CN.md) | [日本語](README_ja.md) | [Tiếng Việt](README_vi.md) | [Deutsch](README_de.md) | [Español](README_es.md) | [Français](README_fr.md)
 
@@ -23,7 +23,7 @@ Desde el directorio `docker`, ejecute la compilación utilizando la raíz del pr
 
 ```bash
 cd docker
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng jtrac-ng:latest
 ```
 
@@ -65,7 +65,7 @@ docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtr
 Si el comando `git pull` falla en su servidor de compilación o máquina de pruebas:
 
 1. **Rechazo por sobrescritura de Tag (`would clobber existing tag`)**:
-   Cuando un Tag de versión (ej. `3.0.0-beta`) se actualiza forzadamente en el repositorio remoto, Git bloquea la sobreescritura local. Añada `-f`:
+   Cuando un Tag de versión (ej. `3.0.0`) se actualiza forzadamente en el repositorio remoto, Git bloquea la sobreescritura local. Añada `-f`:
    ```bash
    git pull --tags -f
    ```

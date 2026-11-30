@@ -1,4 +1,4 @@
-﻿# JTrac NG Docker-Paketierung & Bereitstellung (Jetty 12.1 + Eclipse Temurin 21+)
+# JTrac NG Docker-Paketierung & Bereitstellung (Jetty 12.1 + Eclipse Temurin 21+)
 
 [English](README.md) | [繁體中文](README_zh-TW.md) | [簡體中文](README_zh-CN.md) | [日本語](README_ja.md) | [Tiếng Việt](README_vi.md) | [Deutsch](README_de.md) | [Español](README_es.md) | [Français](README_fr.md)
 
@@ -23,7 +23,7 @@ Wechseln Sie in das Verzeichnis `docker` und führen Sie den Build mit dem Proje
 
 ```bash
 cd docker
-docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0-beta ..
+docker build -f Dockerfile -t jtrac-ng:latest -t jtrac-ng:3.0.0 ..
 docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng jtrac-ng:latest
 ```
 
@@ -65,7 +65,7 @@ docker run -d -p 8888:8080 -v jtrac_data:/jtrac-data --name jtrac-ng kafeiou/jtr
 Wenn `git pull` auf einer dedizierten Build- oder Testmaschine fehlschlägt, nutzen Sie folgende Befehle:
 
 1. **Tag-Überschreibungsfehler (`would clobber existing tag`)**:
-   Wurde ein Versions-Tag (z. B. `3.0.0-beta`) im Remote-Repository überschrieben, verweigert Git standardmäßig das Überschreiben. Verwenden Sie `-f`:
+   Wurde ein Versions-Tag (z. B. `3.0.0`) im Remote-Repository überschrieben, verweigert Git standardmäßig das Überschreiben. Verwenden Sie `-f`:
    ```bash
    git pull --tags -f
    ```
