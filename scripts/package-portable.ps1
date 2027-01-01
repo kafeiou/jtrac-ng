@@ -1,14 +1,26 @@
-# JTrac NG Portable Distribution Packaging Script (PowerShell)
+﻿# JTrac NG Portable Distribution Packaging Script (PowerShell)
 param(
     [string]$JettyZipPath = "",
     [string]$WarFilePath = "$PSScriptRoot\..\target\jtrac.war",
     [string]$OutputDirectory = "$PSScriptRoot\..\target",
-    [string]$OutputZipName = "jtrac-ng-3.0.0-portable.zip"
+    [string]$OutputZipName = ""
 )
 
 $ErrorActionPreference = "Stop"
 
 $ProjectRoot = (Resolve-Path "$PSScriptRoot\..").Path
+
+# Resolve project version dynamically from pom.xml
+[xml]$PomXml = Get-Content -Path "$ProjectRoot\pom.xml" -Encoding UTF8
+$AppVersion = $PomXml.project.version
+if ([string]::IsNullOrWhiteSpace($AppVersion)) {
+    throw "Unable to parse <version> from $ProjectRoot\pom.xml"
+}
+$AppVersion = $AppVersion.Trim()
+if ([string]::IsNullOrWhiteSpace($OutputZipName)) {
+    $OutputZipName = "jtrac-ng-$AppVersion-portable.zip"
+}
+
 $WarFile = (Resolve-Path $WarFilePath -ErrorAction SilentlyContinue)
 if (-not $WarFile) {
     $WarFile = [System.IO.Path]::GetFullPath("$ProjectRoot\target\jtrac.war")
@@ -17,7 +29,7 @@ if (-not $WarFile) {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  JTrac NG (v3.0.0) Portable Package Builder" -ForegroundColor Cyan
+Write-Host "  JTrac NG (v$AppVersion) Portable Package Builder" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "Project Root: $ProjectRoot"
 
@@ -184,7 +196,7 @@ if (-not (Test-Path $WarFile)) {
 
 # 3. Assemble Portable Staging Directory
 $StagingRoot = "$OutputDirectory\portable-staging"
-$BundleDir = "$StagingRoot\jtrac-ng-3.0.0-portable"
+$BundleDir = "$StagingRoot\jtrac-ng-$AppVersion-portable"
 
 if (Test-Path $StagingRoot) {
     Remove-Item -Path $StagingRoot -Recurse -Force
@@ -277,7 +289,7 @@ if (Test-Path $FinalZip) {
 Compress-Archive -Path "$BundleDir\*" -DestinationPath $FinalZip -Force
 
 # Also sync to unzipped directory in output directory for immediate local use (preserving existing ./data if present!)
-$UnzippedTarget = "$OutputDirectory\jtrac-ng-3.0.0-portable"
+$UnzippedTarget = "$OutputDirectory\jtrac-ng-$AppVersion-portable"
 Write-Host "       Updating extracted folder: $UnzippedTarget..." -ForegroundColor Gray
 try {
     if (-not (Test-Path $UnzippedTarget)) {
