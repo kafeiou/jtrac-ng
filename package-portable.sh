@@ -4,17 +4,37 @@ set -e
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
+# Resolve project version dynamically from pom.xml
+APP_VERSION=""
+if command -v python3 >/dev/null 2>&1; then
+    APP_VERSION="$(python3 -c '
+import xml.etree.ElementTree as ET
+root = ET.parse("pom.xml").getroot()
+ns = {"m": "http://maven.apache.org/POM/4.0.0"}
+v = root.find("m:version", ns)
+if v is not None and v.text:
+    print(v.text.strip())
+' 2>/dev/null || true)"
+fi
+if [ -z "$APP_VERSION" ]; then
+    APP_VERSION="$(sed -n '/<artifactId>jtrac-ng<\/artifactId>/,/<version>/s/.*<version>\([^<]*\)<\/version>.*/\1/p' "$DIR/pom.xml" | head -n 1 | tr -d '\r\n ')"
+fi
+if [ -z "$APP_VERSION" ]; then
+    echo "[ERROR] 無法從 pom.xml 解析專案版本號！"
+    exit 1
+fi
+
 echo "=========================================================="
-echo "  JTrac NG (v3.0.0) Portable Package Builder"
+echo "  JTrac NG (v${APP_VERSION}) Portable Package Builder"
 echo "=========================================================="
 
 JETTY_ZIP_OVERRIDE="${1:-}"
 JETTY_DIR="$DIR/tools/jetty"
 WAR_FILE="$DIR/target/jtrac.war"
 OUTPUT_DIR="$DIR/target"
-OUTPUT_ZIP="$OUTPUT_DIR/jtrac-ng-3.0.0-portable.zip"
+OUTPUT_ZIP="$OUTPUT_DIR/jtrac-ng-${APP_VERSION}-portable.zip"
 STAGING_ROOT="$OUTPUT_DIR/portable-staging"
-BUNDLE_DIR="$STAGING_ROOT/jtrac-ng-3.0.0-portable"
+BUNDLE_DIR="$STAGING_ROOT/jtrac-ng-${APP_VERSION}-portable"
 
 mkdir -p "$JETTY_DIR"
 
@@ -196,7 +216,7 @@ rm -f "$OUTPUT_ZIP"
 )
 
 # Also sync to unzipped directory in output directory for immediate local use
-UNZIPPED_TARGET="$OUTPUT_DIR/jtrac-ng-3.0.0-portable"
+UNZIPPED_TARGET="$OUTPUT_DIR/jtrac-ng-${APP_VERSION}-portable"
 rm -rf "$UNZIPPED_TARGET"
 mkdir -p "$UNZIPPED_TARGET"
 cp -r "$BUNDLE_DIR"/* "$UNZIPPED_TARGET"/

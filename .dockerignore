@@ -1,0 +1,37 @@
+# Exclude VCS, IDE, local runtime data, build outputs and docs from Docker build context.
+# Required by docker/Dockerfile: pom.xml, src/, docker/entrypoint.sh
+.git
+.gitignore
+.github
+.agents
+.gemini
+.idea
+.vscode
+.settings
+.project
+.classpath
+openspec
+docs
+target
+tools
+data
+logs
+records
+scripts
+docker/Build
+docker/Building
+docker/README*.md
+docker/build.bat
+docker/build.sh
+docker/run.bat
+docker/run.sh
+*.log
+*.iml
+*.db
+*.csv
+*.zip
+*.war
+node_modules
+venv
+__pycache__
+.DS_Store
