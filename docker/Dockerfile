@@ -8,8 +8,9 @@ WORKDIR /build
 COPY pom.xml .
 COPY src ./src
 
-# Build JTrac WAR skipping tests
-RUN mvn clean package -DskipTests -B
+# Build JTrac WAR skipping tests (optional APP_DISPLAY_VERSION for edge builds, e.g. 3.0.0-edge.b2a8f53)
+ARG APP_DISPLAY_VERSION=""
+RUN mvn clean package -DskipTests -B ${APP_DISPLAY_VERSION:+-Dapp.display.version=${APP_DISPLAY_VERSION}}
 
 # ==============================================================================
 # Stage 2: Runtime Image (Eclipse Temurin 21 + Jetty 12.1 EE10)

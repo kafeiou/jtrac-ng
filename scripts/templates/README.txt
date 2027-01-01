@@ -27,6 +27,11 @@
   - 完全不會在您的系統暫存區或 AppData 殘留檔案。
   - 要備份或搬遷至其他電腦，只需將整份資料夾複製帶走即可！
 
+【版本識別說明】
+  - 正式發行版於系統介面顯示標準版號（例如 3.0.0、3.0.1）。
+  - 由 master 分支自動建置之滾動預覽版（GitHub Pre-release: edge / Docker :edge）會自動
+    於版號後方附加 Commit 短碼（例如 3.0.0-edge.b2a8f53），方便即時確認目前部署的版本。
+
 
 ================================================================================
   JTrac NG (v3.0.0) Portable Edition - English
@@ -56,3 +61,8 @@
     is completely self-contained within the "data" directory in this folder.
   - Zero residue in system AppData or temporary directories.
   - To backup or migrate to another machine, simply copy the entire folder!
+
+[Version Identification]
+  - Official releases display the clean semantic version in the UI (e.g. 3.0.0, 3.0.1).
+  - Rolling preview builds from master (GitHub Pre-release: edge / Docker :edge) automatically
+    append the short commit SHA (e.g. 3.0.0-edge.b2a8f53) so you can identify the exact build at a glance.

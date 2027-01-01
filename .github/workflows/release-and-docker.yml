@@ -70,13 +70,37 @@ jobs:
           EOF
 
       - name: Build WAR with Maven
+        id: build_war
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          GITHUB_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          PUBLISH_RELEASE_TAGS: ${{ inputs.publish_release_tags || false }}
+          UPLOAD_TO_RELEASE: ${{ inputs.upload_to_release || false }}
         run: |
+          APP_VERSION="$(python3 -c '
+          import xml.etree.ElementTree as ET
+          root = ET.parse("pom.xml").getroot()
+          ns = {"m": "http://maven.apache.org/POM/4.0.0"}
+          print(root.find("m:version", ns).text.strip())
+          ')"
+          EXTRA_MVN_ARGS=()
+          DISPLAY_VER=""
+          if [ "$REF_TYPE" != "tag" ] && [ "$EVENT_NAME" != "schedule" ] && [ "$PUBLISH_RELEASE_TAGS" != "true" ] && [ "$UPLOAD_TO_RELEASE" != "true" ]; then
+            SHORT_SHA="${GITHUB_SHA:0:8}"
+            DISPLAY_VER="${APP_VERSION}-edge.${SHORT_SHA}"
+            EXTRA_MVN_ARGS+=("-Dapp.display.version=${DISPLAY_VER}")
+            echo "Edge build detected: injecting display version '${DISPLAY_VER}'"
+          else
+            echo "Release/schedule build detected: keeping clean display version '${APP_VERSION}'"
+          fi
+          echo "display_version=${DISPLAY_VER}" >> "$GITHUB_OUTPUT"
           for attempt in 1 2 3; do
             if [ "$attempt" -eq 3 ]; then
               echo "Attempt 3: falling back to default Maven Central..."
               rm -f "$HOME/.m2/settings.xml"
             fi
-            if mvn --batch-mode -Daether.connector.basic.threads=2 clean package -DskipTests; then
+            if mvn --batch-mode -Daether.connector.basic.threads=2 "${EXTRA_MVN_ARGS[@]}" clean package -DskipTests; then
               exit 0
             fi
             echo "Maven build failed on attempt $attempt; retrying in $((attempt * 15))s..."
@@ -190,6 +214,8 @@ jobs:
           file: ./docker/Dockerfile
           platforms: linux/amd64
           push: true
+          build-args: |
+            APP_DISPLAY_VERSION=${{ steps.build_war.outputs.display_version }}
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: |
             org.opencontainers.image.title=JTrac NG
